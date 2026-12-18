@@ -37,3 +37,6 @@ out/
 
 ### Variables de entorno locales ###
 .env
+
+### Configuración de agentes de IA ###
+CLAUDE.local.md
