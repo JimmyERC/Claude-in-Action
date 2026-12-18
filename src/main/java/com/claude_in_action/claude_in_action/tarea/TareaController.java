@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -26,6 +27,12 @@ public class TareaController {
 	@GetMapping
 	public List<Tarea> listar() {
 		return tareaService.listar();
+	}
+
+	/** GET /api/tareas/buscar?titulo=...: devuelve las tareas cuyo título contiene el texto (sin distinguir mayúsculas). */
+	@GetMapping("/buscar")
+	public List<Tarea> buscarPorTitulo(@RequestParam String titulo) {
+		return tareaService.buscarPorTitulo(titulo);
 	}
 
 	/** POST /api/tareas: crea una tarea y responde 201 Created. */
