@@ -1,2 +1,0 @@
-# Verificación de Commits
-Para validar que las pruebas no se hayan debilitado se usará un git diff --stat main, en base a lo que este devuelva se comparara con los cambios realizados y si las comparación devuelve un resultado satisfacitorio (entiendase por satisfactorio que las pruebas no se han debilitado) se hará push, si no se debe pasar un reporte indicando el problema, aquí te dejo los comandos a ejecutar: @check.sh
