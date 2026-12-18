@@ -22,6 +22,13 @@ public class TareaService {
 				.toList();
 	}
 
+	public List<Tarea> buscarPorTitulo(String titulo) {
+		String texto = titulo.toLowerCase();
+		return listar().stream()
+				.filter(t -> t.titulo().toLowerCase().contains(texto))
+				.toList();
+	}
+
 	public Tarea crear(NuevaTareaRequest request) {
 		Tarea tarea = new Tarea(secuencia.incrementAndGet(), request.titulo(), request.completada());
 		tareas.put(tarea.id(), tarea);
