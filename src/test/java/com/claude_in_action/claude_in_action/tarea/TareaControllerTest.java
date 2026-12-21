@@ -3,9 +3,11 @@ package com.claude_in_action.claude_in_action.tarea;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -96,5 +98,22 @@ class TareaControllerTest {
 				.andExpect(status().isBadRequest());
 
 		verifyNoInteractions(tareaService);
+	}
+
+	@Test
+	void eliminarDevuelve204SinCuerpo() throws Exception {
+		when(tareaService.eliminar(1L)).thenReturn(true);
+
+		mockMvc.perform(delete("/api/tareas/1"))
+				.andExpect(status().isNoContent())
+				.andExpect(content().string(""));
+	}
+
+	@Test
+	void eliminarTareaInexistenteDevuelve404() throws Exception {
+		when(tareaService.eliminar(99L)).thenReturn(false);
+
+		mockMvc.perform(delete("/api/tareas/99"))
+				.andExpect(status().isNotFound());
 	}
 }
